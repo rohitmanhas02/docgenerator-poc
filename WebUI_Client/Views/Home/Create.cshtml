@@ -1,0 +1,84 @@
+﻿@model WebUI_Client.Models.DTOs.WorkItemDto
+@{
+    ViewData["Title"] = "Create Work Item";
+}
+
+<div class="mb-4">
+    <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Home")">&larr; Back</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="mb-3">Create</h2>
+
+        <form asp-action="Create" method="post" class="needs-validation" novalidate>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" required />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Owner" class="form-label"></label>
+                <input asp-for="Owner" class="form-control" />
+                <span asp-validation-for="Owner" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Priority" class="form-label"></label>
+                <input asp-for="Priority" class="form-control" type="number" min="1" />
+                <span asp-validation-for="Priority" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option>Backlog</option>
+                    <option>InProgress</option>
+                    <option>Done</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Estimated Hours</label>
+                <input asp-for="EstimatedHours" type="number" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tags (comma separated)</label>
+                <input asp-for="Tags" class="form-control" placeholder="devops, azure-pipelines" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Basic bootstrap client-side validation highlighting
+        (function () {
+          'use strict'
+          var forms = document.querySelectorAll('.needs-validation')
+          Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              }
+              form.classList.add('was-validated')
+            }, false)
+          })
+        })()
+    </script>
+}

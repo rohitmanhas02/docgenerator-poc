@@ -1,0 +1,41 @@
+﻿@model WebUI_Client.Models.DTOs.WorkItemDto
+@{
+    ViewData["Title"] = Model?.Title ?? "Work Item";
+}
+
+<div class="mb-4">
+    <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Home")">&larr; Back</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="card-title display-6">@Model.Title</h1>
+        <p class="text-muted">Status: <strong>@Model.Status</strong></p>
+        <dl class="row">
+            <dt class="col-sm-3">Owner</dt>
+            <dd class="col-sm-9">@Model.Owner</dd>
+
+            <dt class="col-sm-3">Priority</dt>
+            <dd class="col-sm-9">@Model.Priority</dd>
+
+            <dt class="col-sm-3">Created</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("f")</dd>
+                       
+            <dt class="col-sm-3">Updated</dt>
+            <dd class="col-sm-9">@Model.UpdatedAt?.ToString("f")</dd>
+
+            <dt class="col-sm-3">Estimated Hours</dt>
+            <dd class="col-sm-9">@Model.EstimatedHours?.ToString()</dd>
+
+            <dt class="col-sm-3">Tags</dt>
+            <dd class="col-sm-9">@((Model.Tags?.Any() == true) ? string.Join(", ", Model.Tags) : "—")</dd>
+        </dl>
+
+        <h5>Description</h5>
+        <p>@Model.Description</p>
+
+        <div class="mt-3">
+            <a class="btn btn-primary" href="@Url.Action("Index", "Home")">Back to list</a>
+        </div>
+    </div>
+</div>
