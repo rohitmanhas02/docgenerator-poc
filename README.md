@@ -36,6 +36,8 @@ This repo contains a **POC DocGenerator** showing how any team can:
 - 🌐 Work across cloud providers and languages — a concept, not a locked-in product  
 
 ### 🗂️ Solution structure
+
+```text
 SolutionRoot/
 │   WebUI_Client.sln
 │   .gitignore
@@ -43,8 +45,7 @@ SolutionRoot/
 └── WebUI_Client/   ← demo UI project
 
 Keep this structure if you fork the repo so DocGenerator can discover your projects correctly.
-
----
+```
 
 ## 🚀 Running locally
 
@@ -97,6 +98,7 @@ windows-latest (Hosted Windows) — matches our dev environment
 
 ## 🖼️ Screenshots & Reference Guide
  - I’ve included screenshots of the repo, Azure DevOps pipeline, and the PowerShell script used to run DocGenerator in the docs/ folder.
+ - [⬇️ Direct Download](https://github.com/rohitmanhas02/docgenerator-poc/raw/main/docs/DocGeneratorReference.docx)
 
 ## 🔬 Experiment & Extend
 - Replace WebUI_Client with your own app; keep the structure
